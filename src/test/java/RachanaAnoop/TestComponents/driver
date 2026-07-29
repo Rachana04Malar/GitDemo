@@ -1,0 +1,153 @@
+driver = (WebDriver) result.getTestClass()
+                           .getRealClass()
+                           .getField("driver")
+                           .get(result.getInstance());
+
+Its purpose is:
+
+Get the driver object from the test class that just finished executing.
+
+Let's break it down step by step.
+
+Suppose your test class is:
+public class SubmitOrderTest extends BaseTest {
+
+    public WebDriver driver;
+
+    @Test
+    public void submitOrder() {
+        // Test code
+    }
+}
+
+When submitOrder() fails, the listener runs.
+
+The listener doesn't directly know about SubmitOrderTest or its driver variable.
+
+So it uses Java Reflection to find it.
+
+Step 1
+result
+
+result is an ITestResult object.
+
+It contains information about the test that just ran.
+
+It knows:
+
+which test failed
+test name
+exception
+test class
+etc.
+
+Think of it as a report card of the executed test.
+
+Step 2
+result.getTestClass()
+
+Returns the TestNG test class.
+
+Example:
+
+SubmitOrderTest
+Step 3
+.getRealClass()
+
+Returns the actual Java class.
+
+So now you have
+
+SubmitOrderTest.class
+Step 4
+.getField("driver")
+
+Reflection looks inside the class and asks:
+
+"Do you have a variable called driver?"
+
+Imagine the class is:
+
+public class SubmitOrderTest {
+
+    public WebDriver driver;
+}
+
+Reflection finds this field.
+
+It's similar to saying:
+
+Find me the variable named driver.
+Step 5
+result.getInstance()
+
+This returns the object that actually executed the test.
+
+Imagine Java created:
+
+SubmitOrderTest obj = new SubmitOrderTest();
+
+getInstance() returns this obj.
+
+Step 6
+.get(result.getInstance())
+
+Now reflection says:
+
+"From this object, give me the value stored in the driver field."
+
+Suppose:
+
+obj.driver = new ChromeDriver();
+
+It returns that ChromeDriver object.
+
+Step 7
+(WebDriver)
+
+Reflection returns a generic Object.
+
+Since we know it's really a WebDriver, we cast it:
+
+(WebDriver)
+
+Now Java treats it as a WebDriver.
+
+Finally
+driver =
+
+Store it in the listener's driver variable.
+
+Now the listener can do things like:
+
+takeScreenshot(driver);
+
+or
+
+test.addScreenCaptureFromPath(path);
+Visual Flow
+Test Failed
+      │
+      ▼
+ITestResult result
+      │
+      ▼
+Which class ran?
+      │
+      ▼
+SubmitOrderTest.class
+      │
+      ▼
+Find variable named "driver"
+      │
+      ▼
+Get the current SubmitOrderTest object
+      │
+      ▼
+Read its driver variable
+      │
+      ▼
+Returns ChromeDriver object
+      │
+      ▼
+Store in listener's driver variable

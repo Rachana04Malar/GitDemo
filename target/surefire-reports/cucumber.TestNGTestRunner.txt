@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: cucumber.TestNGTestRunner
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 46.97 s <<< FAILURE! -- in cucumber.TestNGTestRunner
+cucumber.TestNGTestRunner.runScenario["Positive test of submitting the order", "Ordering items from LetsShop website"](1) -- Time elapsed: 24.52 s <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "org.openqa.selenium.WebElement.findElement(org.openqa.selenium.By)" because "prod" is null
+	at RachanaAnoop.pageobjects.ProductCatalogue.addProductToCart(ProductCatalogue.java:47)
+	at RachanaAnoop.stepDefinitions.StepDefinitionsImplementation.I_add_product_from_Cart(StepDefinitionsImplementation.java:47)
+	at ✽.I add product <producName> from Cart(file:///C:/Users/anoop/eclipse-workspace/SeleniumFrameworkDesign/src/test/java/cucumber/StandAloneTest.feature:14)
+
+cucumber.TestNGTestRunner.runScenario["Positive test of submitting the order", "Ordering items from LetsShop website"](2) -- Time elapsed: 15.87 s <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "org.openqa.selenium.WebElement.findElement(org.openqa.selenium.By)" because "prod" is null
+	at RachanaAnoop.pageobjects.ProductCatalogue.addProductToCart(ProductCatalogue.java:47)
+	at RachanaAnoop.stepDefinitions.StepDefinitionsImplementation.I_add_product_from_Cart(StepDefinitionsImplementation.java:47)
+	at ✽.I add product <producName> from Cart(file:///C:/Users/anoop/eclipse-workspace/SeleniumFrameworkDesign/src/test/java/cucumber/StandAloneTest.feature:14)
+
